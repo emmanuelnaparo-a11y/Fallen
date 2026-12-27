@@ -1,5 +1,5 @@
-(()=>{const f=document.createElement('footer');
-f.style.cssText='position:fixed;right:10px;bottom:6px;z-index:5;display:flex;gap:8px;align-items:center;font:11px sans-serif;color:#aaa';
-f.innerHTML='<span>Login oficial Microsoft · Não é um produto oficial do Minecraft, nem aprovado ou associado à Mojang ou Microsoft</span>';
-for(const [t,c] of [['Discord','discord'],['Copiar log','copylog']]){const b=document.createElement('button');b.textContent=t;b.style.cssText='background:#222;color:#fff;border:1px solid #555;border-radius:6px;padding:4px 10px;cursor:pointer';b.onclick=()=>window.api.call(c);f.append(b)}
-document.body.append(f)})();
+(()=>{const b=document.createElement('button');b.id='dc';b.title='Discord';b.setAttribute('aria-label','Discord');
+const css=document.createElement('style');
+css.textContent='#dc{position:fixed;right:16px;bottom:16px;z-index:10;width:56px;height:56px;padding:0;border-radius:18px;background:#5865f2;border:0;color:#fff;box-shadow:0 8px 30px #5865f299;transition:transform .2s}#dc:hover{transform:translateY(-3px) scale(1.06)}#dc svg{width:30px;height:30px;fill:currentColor;stroke:none}';
+b.innerHTML='<svg viewBox="0 0 24 24"><path d="M19.6 5.6A17 17 0 0 0 15.4 4.3l-.5 1.1a15 15 0 0 0-5.8 0L8.6 4.3a17 17 0 0 0-4.2 1.3C1.8 9.500 1 13.300 1.4 17a17 17 0 0 0 5.200 2.700l1.100-1.800-1.700-.8.400-.3c3.600 1.700 7.600 1.700 11.200 0l.400.3-1.700.8 1.100 1.800a17 17 0 0 0 5.200-2.700c.4-4.300-.8-8.100-3-11.400zM8.500 14.700c-1 0-1.900-1-1.900-2.100s.8-2.100 1.900-2.100 1.900 1 1.900 2.100-.8 2.100-1.900 2.100zm7 0c-1 0-1.900-1-1.900-2.100s.8-2.100 1.900-2.100 1.9 1 1.9 2.1-.8 2.100-1.900 2.100z"/></svg>';
+b.onclick=()=>window.api.call('discord');document.head.append(css);document.body.append(b)})();

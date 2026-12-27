@@ -6,9 +6,9 @@ import java.util.*;
     Só usa os desenhos de Fallen.Gfx, então é igual em todas as versões. */
 final class ClickGui {
  // ---- salvo no perfil ----
- static int theme,alpha=97,scale=100,winW=560,winH=364; static float winX=.5f,winY=.5f;
+ static int theme,alpha=97,scale=100,winW=700,winH=440; static float winX=.5f,winY=.5f;
  static final Set<String> favs=new LinkedHashSet<>();
- static void reset(){theme=0;alpha=97;scale=100;winW=560;winH=364;winX=winY=.5f;favs.clear();Mods.itemMask=3;Emotes.walk=true;Emotes.resetWheel();Cosmetics.worn.clear();}
+ static void reset(){theme=0;alpha=97;scale=100;winW=700;winH=440;winX=winY=.5f;favs.clear();Mods.itemMask=3;Emotes.walk=true;Emotes.resetWheel();Cosmetics.worn.clear();}
  static void write(List<String> out){
   out.add("@walk;"+(Emotes.walk?1:0));out.add("@cos;"+String.join(",",Cosmetics.worn));
   out.add("@items;"+Mods.itemMask);
@@ -24,7 +24,7 @@ final class ClickGui {
   if(a[0].equals("@fav")){favs.add(a[1]);return true;}
   if(!a[0].equals("@gui"))return false;
   theme=range(Integer.parseInt(a[1]),0,3);alpha=range(Integer.parseInt(a[2]),40,100);scale=range(Integer.parseInt(a[3]),70,140);
-  winW=range(Integer.parseInt(a[4]),420,900);winH=range(Integer.parseInt(a[5]),270,600);
+  winW=range(Integer.parseInt(a[4]),640,900);winH=range(Integer.parseInt(a[5]),400,600);
   winX=clamp(Float.parseFloat(a[6]));winY=clamp(Float.parseFloat(a[7]));return true;
  }
  static int range(int v,int a,int b){return Math.max(a,Math.min(b,v));}
@@ -203,16 +203,19 @@ final class ClickGui {
  static void draw(Gfx raw,int sw,int sh,int rawX,int rawY,boolean clicked,boolean right,boolean held,float dt,long time,boolean inGame){
   dtv=dt;
   float out=closing==0?0:Math.min(1,(time-closing)/190f);
-  if(out>=1){closing=0;mc().setScreen(null);return;}
+  if(out>=1){closing=0;mc().setScreen(null);
+   // arma escolhida sem clicar em Aplicar também vale: aplica ao fechar
+   if(Wardrobe.pending){Wardrobe.pending=false;Fallen.equip();}
+   return;}
   boolean live=closing==0;
   rclick=right&&live;click=clicked&&live;down=held&&live;
   if(!down){moving=sizing=false;sliding=null;Mods.commit();}
   // tamanho e escala: nunca passa da tela (o dock fica embaixo da janela)
-  float s=Math.min(scale/100f,Math.min((sw-8)/420f,(sh-8)/270f));
+  float s=Math.min(scale/100f,Math.min((sw-8)/600f,(sh-8)/360f));
   float gsc=(float)mc().getWindow().getScaleFactor();
   s=Math.max(1,(float)Math.floor(s*gsc+.001f))/gsc;px=s*gsc;
   if(sizing){
-   winW=range(Math.round((rawX+grabX-fixX)/s),420,900);winH=range(Math.round((rawY+grabY-fixY)/s),270,600);
+   winW=range(Math.round((rawX+grabX-fixX)/s),640,900);winH=range(Math.round((rawY+grabY-fixY)/s),400,600);
   }
   int W=Math.min(winW,(int)((sw-8)/s)),H=Math.min(winH,(int)((sh-8)/s)-DOCK);
   float freeX=Math.max(1,sw-W*s),freeY=Math.max(1,sh-(H+DOCK)*s);
@@ -262,7 +265,7 @@ final class ClickGui {
    list.add(new String[]{n,explain(n,base.getOrDefault(n,Mods.INFO.get(n))),c[0]});}
   list.sort(Comparator.comparingInt(m->favs.contains(m[0])?0:1));
   boolean modules=cat<=4;
-  int top=modules&&cat==0?52:34,bot=H-7,area=W-x0-10,cols=Math.max(1,Math.min(3,(area+GAP)/130)),cw=(area-(cols-1)*GAP)/cols;
+  int top=modules&&cat==0?52:34,bot=H-7,area=W-x0-10,cols=Math.max(1,Math.min(4,(area+GAP)/105)),cw=(area-(cols-1)*GAP)/cols;
   if(modules&&cat==0){g.text("Prontos para usar",x0+2,36,solid(5));int px=x0+8+width("Prontos para usar");
    for(String[] p:PRESETS){int bw=width(p[0])+14;if(button(g,p[0],px,33,bw,14,false))preset(p);px+=bw+4;}}
   if(!modules)list.clear();
@@ -273,8 +276,8 @@ final class ClickGui {
    used[i%cols]+=CH+Math.round(e*body(list.get(i)[2],n))+GAP;}
   int tall=0;for(int u:used)tall=Math.max(tall,u);
   int max=Math.max(0,tall-GAP-(bot-top)),steps=(max+23)/24;
-  scroll=Math.min(scroll,steps);
-  scrollPx=approach(scrollPx,Math.min(scroll*24,max),dt);
+  if(modules)scroll=Math.min(scroll,steps);
+  if(modules)scrollPx=approach(scrollPx,Math.min(scroll*24,max),dt); // fora dos mods, cada página rola sozinha
   // as outras páginas entram deslizando do lado da categoria escolhida
   float pe=ease(listAt,0,280);Gfx page=pe<1?layer(g,pe,Math.round(22*swapDir*(1-pe)),Math.round((swapDir==0?12:0)*(1-pe))):g;
   if(cat==WARDROBE)Wardrobe.draw(page,x0,top,bot,area,dt,time,false);
@@ -391,12 +394,13 @@ final class ClickGui {
 
  /** barra lateral: ícone e nome de cada categoria, a escolhida destacada */
  static void dock(Gfx g,int W,int H,long time,boolean inGame){
-  int n=CATS.length,rh=Math.min(29,(H-62)/n);
+  int n=CATS.length,rh=Math.min(29,(H-62)/(n-2));
   g.rect(SIDE,8,1,H-16,0x14FFFFFF);
-  catY=approach(catY,cat,dtv*.8f);
+  catY=approach(catY,cat>FRIENDS?cat-2:cat,dtv*.8f);
   round(g,8,34+Math.round(catY*rh),SIDE-16,rh-2,acc(),8);
   for(int i=0;i<n;i++){
-   int y=34+i*rh;boolean o=hot(4,y,SIDE-8,rh-2),sel=i==cat;
+   if(i==EMOTES||i==FRIENDS)continue;
+   int y=34+(i>FRIENDS?i-2:i)*rh;boolean o=hot(4,y,SIDE-8,rh-2),sel=i==cat;
    float hv=soft("h:"+i,o),in=ease(listAt==0?time:opened,80+i*30,260);
    Gfx d=in<1?layer(g,in,-Math.round(14*(1-in)),0):g;
    if(!sel&&hv>.02f)round(d,8,y,SIDE-16,rh-2,fade(veil(2),hv),8);

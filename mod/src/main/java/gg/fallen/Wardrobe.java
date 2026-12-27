@@ -5,7 +5,7 @@ import java.util.*;
 
 /** guarda-roupa em abas: prévia 3D à esquerda, miniaturas à direita (sem asas) */
 final class Wardrobe {
- static final String[] TABS={"Espadas 3D|3D Swords|Espadas 3D","Capas|Capes|Capas","Cosméticos|Cosmetics|Cosméticos","Pets|Pets|Mascotas","Emotes|Emotes|Gestos","Céus|Skies|Cielos","Visuais|Outfits|Atuendos","Andar|Walk|Caminar"};
+ static final String[] TABS={"Espadas 3D|3D Swords|Espadas 3D","Capas|Capes|Capas","Cosméticos|Cosmetics|Cosméticos","Pets|Pets|Mascotas","Emotes|Emotes|Gestos"};
  /** emote esperando um lugar na roda; -1 = nenhum */
  static int picking=-1;static String cat2="asa";private static String hoverArm;
  static final String[] TAB_ART={"cat3","wardrobe","pet_estrela","jogadores_online","cat8","color_saturation","armadura","auto_andar"};

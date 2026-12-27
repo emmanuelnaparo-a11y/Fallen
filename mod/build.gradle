@@ -36,6 +36,7 @@ processResources {
 }
 
 sourceSets.main.java.srcDirs("versions/emote-${mc ==~ /1\.19(\.\d)?|1\.20(\.\d)?|1\.21(\.1)?/ ? 'old' : 'new'}")
+sourceSets.main.java.srcDirs("versions/cape-${mc ==~ /1\.21\.(9|10|11)/ ? 'new' : 'old'}")
 sourceSets.main.java.srcDirs("versions/key-${mc ==~ /1\.21\.(9|10|11)/ ? 'new' : 'old'}")
 // desfoque atrás do menu (a 1.19 usa o outro Adapter, sem isso)
 if (!mc.startsWith('1.19')) sourceSets.main.java.srcDirs("versions/blur-${mc ==~ /1\.20(\.[1-4])?/ ? 'a' : mc ==~ /1\.20\.\d|1\.21(\.[1-5])?/ ? 'b' : 'c'}")

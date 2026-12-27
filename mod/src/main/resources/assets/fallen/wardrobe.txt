@@ -1,9 +1,16 @@
+s;abyssal_trident;Abyssal Trident
+s;amethyst_spear;Amethyst Spear
 s;archangel_sword;Archangel Sword
 a;axe;Axe
 a;azgad_weapon_axe;Azgad Weapon Axe
+a;azgad_weapon_baton;Azgad Weapon Baton
+a;azgad_weapon_chakram;Azgad Weapon Chakram
+a;azgad_weapon_cudgel;Azgad Weapon Cudgel
 p;azgad_weapon_hammer;Azgad Weapon Hammer
 p;azgad_weapon_pickaxe;Azgad Weapon Pickaxe
 a;azgad_weapon_sickle;Azgad Weapon Sickle
+s;azgad_weapon_spear;Azgad Weapon Spear
+s;azgad_weapon_staff;Azgad Weapon Staff
 s;azgad_weapon_sword;Azgad Weapon Sword
 a;berserker_double_axe;Berserker Double Axe
 s;chaos_blade;Chaos Blade
@@ -14,30 +21,42 @@ s;dagger;Dagger
 s;dark_of_vanish;Dark Of Vanish
 s;demon_sword;Demon Sword
 s;demon_sword_desperta;Demon Sword Desperta
+s;devil_spear;Devil Spear
 s;dragger;Dragger
+a;eco_do_warden;Eco Do Warden
 s;enuma_elish;Enuma Elish
 s;espada_rei_destruido;Espada Rei Destruido
 s;fallen_king_flamberge;Fallen King Flamberge
 a;forest_axe;Forest Axe
 p;forest_pickaxe;Forest Pickaxe
 s;forest_sword;Forest Sword
+s;forest_trident;Forest Trident
 a;glacial_cleaver;Glacial Cleaver
+s;griffin_spear;Griffin Spear
+a;gunbai_madara;Gunbai Madara
 p;hammer;Hammer
+s;infernal_partisan;Infernal Partisan
 s;katana_rengoku;Katana Rengoku
 s;kyokokukamusari;Kyokokukamusari
 s;kyokokukamusari_desperta;Kyokokukamusari Desperta
+s;lanca_chastiefol;Lanca Chastiefol
 p;living_ice_hammer;Living Ice Hammer
 s;lostvayne;Lostvayne
+a;machado_infernal;Machado Infernal
 a;machado_rhitta;Machado Rhitta
+s;moonshadow_katana;Moonshadow Katana
+p;picareta_infernal;Picareta Infernal
 p;pickaxe;Pickaxe
 s;sakura_katana;Sakura Katana
 s;sede_de_sangue;Sede De Sangue
 s;sede_de_sangue_adormecida;Sede De Sangue Adormecida
 a;sickle;Sickle
 a;skull_scythe;Skull Scythe
+s;strike_of_fury_sword;Strike Of Fury Sword
 s;sword;Sword
 s;tensa_zangetsu;Tensa Zangetsu
 s;thunder_sword;Thunder Sword
+s;tower_skeleton_sword;Tower Skeleton Sword
 s;void_blade;Void Blade
 s;void_fragment_sword;Void Fragment Sword
 s;vortice_de_destruicao;Vortice De Destruicao

@@ -44,6 +44,10 @@ public final class Emotes {
  public static void legs(float a,float b,float c,float d){legs[0]=a;legs[1]=b;legs[2]=c;legs[3]=d;}
  static boolean posed,warned;
  public static void posed(){posed=true;}
+ /** com capa do client vestida, a capa oficial do meu boneco some (senão ficam duas) */
+ public static boolean hideCape(Object who){
+  return who==MinecraftClient.getInstance().player&&Cosmetics.worn.stream().anyMatch(q->"capa".equals(Closet.category(q))||q.equals("cape"));
+ }
  /** o boneco sendo desenhado sou eu? vale a posição do tick ou a suavizada, para não perder em queda ou voo */
  public static boolean mine(double x,double y,double z){
   var m=MinecraftClient.getInstance();if(m.player==null)return false;
@@ -69,14 +73,14 @@ public final class Emotes {
   return switch(i){
    case 0->new float[]{0,0,.1f,-.1f,0,2.5f+s*.4f, 0,0,-.05f, 0,0,0,0};
    case 1->new float[]{.1f,0,0,-1.3f,-.45f+a*.4f,0, -1.3f,.45f-a*.4f,0, 0,0,0,0};
-   case 2->new float[]{.6f,.5f,0,-1.6f,-.9f,0, -.3f,0,-2.0f, 0,0,0,0};
+   case 2->new float[]{.6f,.5f+b*.1f,0, -1.6f+b*.25f,-.9f,0, -.3f+b*.2f,0,-2.0f+b*.3f, 0,0,0,0, b*.15f,0};
    case 3->new float[]{-.3f,0,0,0,0,2.6f+s*.2f, 0,0,-2.6f-s*.2f, 0,.1f,0,-.1f};
    case 4->new float[]{0,s*.4f,s*.2f,-1f+s,0,.5f, -1f-s,0,-.5f, s*.5f,.1f,-s*.5f,-.1f};
    case 5->new float[]{0,s*.3f,0,0,0,1.6f+a*.3f, 0,0,-1.6f-a*.3f, 0,.15f,0,-.15f};
-   case 6->new float[]{0,0,0,-2.3f,-.7f,0, 0,0,0, 0,0,0,0};
+   case 6->new float[]{0,b*.2f,0, -2.3f+b*.25f,-.7f+b*.15f,0, b*.45f,0,-.15f, 0,0,0,0, b*.12f,0};
    case 7->new float[]{.2f,0,s*.15f,-1.55f+s*.1f,0,0, -1.55f-s*.1f,0,0, s*.3f,0,-s*.3f,0};
-   case 8->new float[]{0,t*9%6.283f-3.14f,0,0,0,1.57f, 0,0,-1.57f, c*.2f,0,-c*.2f,0};
-   case 9->new float[]{.5f,0,0,-2.0f,-.55f,0, 0,0,0, 0,0,0,0};
+   case 8->new float[]{0,t*9%6.283f-3.14f,0, b*.35f,0,1.57f+b*.55f, -b*.35f,0,-1.57f+b*.55f, c*.2f,0,-c*.2f,0};
+   case 9->new float[]{.5f,b*.12f,0, -2.0f+b*.2f,-.55f,0, b*.5f,0,-.2f, 0,0,0,0, b*.1f,0};
    case 10->new float[]{-.4f,0,0,.3f,0,1.6f+s*.7f, .3f,0,-1.6f-s*.7f, .3f,0,.3f,0};
    case 11->new float[]{.25f+a*.2f,0,0,-.6f+s*.5f,-.4f,0, -1.2f,.6f,0, -.2f,.2f,0,-.2f};
    case 12->new float[]{0,0,b*.25f, -.2f+s*.3f,0,1.4f+b*.7f, -.2f-s*.3f,0,-1.4f+b*.7f, Math.max(0,b)*-.8f,.25f, Math.max(0,-b)*-.8f,-.25f, 0,b*.18f};
@@ -85,7 +89,7 @@ public final class Emotes {
    case 15->{float u=t%4,hat=ramp(u,1.8f,2.3f)-ramp(u,3.3f,3.9f),tug=(float)Math.sin(t*9)*.08f*(1-hat);yield new float[]{.2f*hat,0,0, -.95f-1.85f*hat+tug,-.65f+.2f*hat,0, -.95f+tug,.65f,0, 0,.08f, 0,-.08f, 0,0};}
    case 16->{float u=t%2,fly=u<1.2f?(float)Math.sin(u/1.2f*Math.PI):0,flick=ramp(u,0,.12f)-ramp(u,.2f,.5f);yield new float[]{-.55f*fly,-.2f,0, -.9f-.5f*flick,-.25f,0, .15f,0,-.15f, 0,.05f, 0,-.05f, 0,0};}
    case 17->new float[]{.45f,0,0, -1.05f+Math.max(0,q)*.2f,-.55f-Math.max(0,q)*.25f,0, -1.0f,.55f,0, 0,.08f, 0,-.08f, 0,0};
-   case 18->new float[]{.18f,(float)Math.sin(t*1.2)*.12f,0, -.85f,-.85f,0, -.75f,.85f,0, 0,.15f, 0,-.15f, 0,0};
+   case 18->new float[]{.18f,(float)Math.sin(t*1.2)*.12f,0, -.85f+b*.25f,-.85f,0, -.75f-b*.25f,.85f,0, 0,.15f, 0,-.15f, b*.12f,b*.06f};
    case 20->{float u=t%8,spin=ramp(u,2.4f,2.8f)-ramp(u,5,5.4f),hat=ramp(u,5.6f,6.2f)-ramp(u,7,7.6f);
     float[] rest={-.08f,(float)Math.sin(t*1.3f)*.15f,0, -.55f,.05f,.18f, .05f,0,-.12f, -.04f,.12f, .04f,-.12f, 0,0},
      turn={-.15f,-.25f,0, -1.35f,-.15f,.35f, -.2f,0,-.55f, -.18f,.14f, .14f,-.14f, -.15f,0};

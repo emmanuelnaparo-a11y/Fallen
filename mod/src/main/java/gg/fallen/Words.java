@@ -321,6 +321,7 @@ final class Words {
   "Todas|All|Todas",
   "Pá|Shovel|Pala",
   "Enxada|Hoe|Azada",
+  "Espada|Sword|Espada","Picareta|Pickaxe|Pico","Machado|Axe|Hacha","Pá|Shovel|Pala","Mochila Fallen|Fallen backpack|Mochila Fallen","Luvas de boxe|Boxing gloves|Guantes de boxeo","Pet Estrela|Star pet|Mascota Estrella","Mochila de estrela caída|Fallen star backpack|Mochila de estrella caída","Luvas vermelhas|Red gloves|Guantes rojos","Mini buraco negro|Mini black hole|Mini agujero negro",
   "Aplicar|Apply|Aplicar",
   "Usar em|Use on|Usar en",
   "Tirar tudo|Remove all|Quitar todo",

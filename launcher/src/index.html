@@ -10,7 +10,7 @@ nav{display:flex;align-items:center;gap:4px;height:64px;flex:none;padding:0 calc
 .logo{display:flex;gap:10px;align-items:center;margin-right:20px;font-size:20px;letter-spacing:.3em}.logo i{font-style:normal}
 nav button{background:none;border-color:transparent;color:var(--m);white-space:nowrap}nav .on{color:var(--t);background:#ffffff14}
 nav .u{margin-left:auto;border-color:var(--l)}.u img{width:24px;height:24px;border-radius:6px}
-main{flex:1;min-height:0;overflow:auto;padding:28px max(24px,calc(50% - 640px))}body:not([data-p=play]) main{background:#000a}body[data-p=play] main{padding:28px 32px}
+main{flex:1;min-height:0;overflow:auto;padding:28px max(24px,calc(50% - 640px))}body:not([data-p=play]) main{background:#000a}body[data-p=play] main{padding:28px 32px 84px}
 .home{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;max-width:340px}.home h1{font-size:44px}.play{font-size:22px;padding:18px}
 .tag{display:inline-block;padding:1px 9px;border:1px solid var(--l);border-radius:99px;font-size:12px;background:#000a}
 .box{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:18px}
@@ -300,7 +300,7 @@ ponte.on('status',s=>say(tr(s)));
 ponte.on('crash',c=>{erro=c.texto;$('d').innerHTML=`<h2>O jogo fechou (código ${esc(c.code)})</h2><pre class="erro">${esc(erro.slice(-5000))}</pre><button class="go" data-a="copiaerro">Copiar erro</button>${c.podeSemGui?'<button data-a="semgui">Abrir sem o ClickGUI</button>':''}<button data-a="close">Fechar</button>`;$('d').showModal()});
 render();mcBg();abrir();ponte.call('prefs',prefs).catch(()=>{});travar(true);ponte.call('restore').then(liberar).catch(()=>pedir(['Sign in to continue','Entre para continuar','Inicia sesión para continuar'][L()]));
 </script><div id="onl" hidden></div>
-<style>#onl{position:fixed;right:16px;bottom:14px;z-index:9;padding:7px 12px 7px 30px;border-radius:99px;background:#000b;border:1px solid #fff2;font-size:13px;color:#e9edf6;backdrop-filter:blur(8px)}#onl:before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f}</style>
+<style>#onl{position:fixed;right:84px;bottom:27px;z-index:9;padding:7px 12px 7px 30px;border-radius:99px;background:#000b;border:1px solid #fff2;font-size:13px;color:#e9edf6;backdrop-filter:blur(8px)}#onl:before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f}</style>
 <script>(()=>{const p=window.api;if(!p)return;const el=document.getElementById('onl'),n=v=>{if(v>=0){el.hidden=false;el.textContent=v+' online'}};
 p.on('online',n);setTimeout(()=>p.call('online').then(n).catch(()=>{}),4000)})()</script>
 <script src="extra.js"></script><script src="update.js"></script></body></html>

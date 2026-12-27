@@ -18,7 +18,8 @@ final class Preview {
   var img=Fallen.skin;boolean old=img!=null&&img.getHeight()<64,slim=img!=null&&Fallen.slim;
   Shapes.Box[] body=Shapes.body(pose);
   // desenha direto nos pixels da tela: sem degraus nem frestas entre os quadradinhos
-  final int K=Math.max(1,Math.round(ClickGui.px));
+  // miniaturas em resolução menor: muito menos retângulos por quadro
+  final int K=detail>1?1:Math.max(1,Math.round(ClickGui.px));
   View v=new View(yaw,Math.min(h/40f,w/22f)*K,(x+w/2f)*K,(y+h/40f*12+Math.max(0,h-Math.min(h/40f,w/22f)*40)/2)*K);
   List<Quad> out=new ArrayList<>();
   for(int i=0;i<6;i++){
