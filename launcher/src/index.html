@@ -1,0 +1,306 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fallen Client</title><style>
+:root{--a:#fff;--on:#000;--p:#0b0b0dcc;--l:#ffffff1c;--t:#f5f5f6;--m:#9b9ba3;color-scheme:dark}
+*{box-sizing:border-box;margin:0}body{height:100vh;display:flex;flex-direction:column;overflow:hidden;font:14px/1.5 'Segoe UI',system-ui,sans-serif;color:var(--t);background:#000}body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--bg,url(bg.jpg)) center/cover}
+h1,h2,h3,.logo{font-family:Bahnschrift,'Segoe UI',sans-serif;line-height:1.2}h1{font-size:30px}h2{font-size:18px}p,small{color:var(--m)}
+svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+button,input,select{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:10px;padding:9px 14px}option{background:#111}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:600}button:hover{border-color:#ffffff80}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}.go{background:var(--a);border-color:var(--a);color:var(--on)}.go:hover{filter:brightness(.88)}
+nav{display:flex;align-items:center;gap:4px;height:64px;flex:none;padding:0 calc(100vw - env(titlebar-area-width,100vw) + 14px) 0 20px;background:#000c;border-bottom:1px solid var(--l);overflow-x:auto;scrollbar-width:none;-webkit-app-region:drag}nav *{-webkit-app-region:no-drag}
+.logo{display:flex;gap:10px;align-items:center;margin-right:20px;font-size:20px;letter-spacing:.3em}.logo i{font-style:normal}
+nav button{background:none;border-color:transparent;color:var(--m);white-space:nowrap}nav .on{color:var(--t);background:#ffffff14}
+nav .u{margin-left:auto;border-color:var(--l)}.u img{width:24px;height:24px;border-radius:6px}
+main{flex:1;min-height:0;overflow:auto;padding:28px max(24px,calc(50% - 640px))}body:not([data-p=play]) main{background:#000a}body[data-p=play] main{padding:28px 32px}
+.home{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;max-width:340px}.home h1{font-size:44px}.play{font-size:22px;padding:18px}
+.tag{display:inline-block;padding:1px 9px;border:1px solid var(--l);border-radius:99px;font-size:12px;background:#000a}
+.box{background:var(--p);border:1px solid var(--l);border-radius:14px;padding:18px}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:22px}.ico{display:none}.head .end{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px;align-items:start}.grid .box{display:flex;flex-direction:column;gap:12px}
+.inst{display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:start}.inst .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.tile{height:300px;justify-content:flex-end;cursor:pointer;background:linear-gradient(#0000 30%,#000 85%),url(bg.jpg) 68% 30%/cover}.tile[hidden]{display:none}
+.add{height:300px;border-style:dashed;border-radius:14px;flex-direction:column}
+.cover{height:130px;border-radius:10px;background:url(bg.jpg) 68% 35%/cover;border:1px solid var(--l)}
+.sel{border-color:var(--a)!important}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.end{margin-left:auto}.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px}
+.ic{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:10px;background:#ffffff12;object-fit:cover}
+label{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0}
+input[type=checkbox]{appearance:none;width:42px;height:24px;padding:0;border-radius:99px;cursor:pointer;background:radial-gradient(circle,#fff 7px,#0000 8px) left/24px no-repeat #ffffff24}input[type=checkbox]:checked{background:radial-gradient(circle,var(--on) 7px,#0000 8px) right/24px no-repeat var(--a)}
+input[type=range]{width:200px;padding:0;accent-color:var(--a)}
+dialog{margin:auto;width:340px;padding:24px;color:var(--t);background:#0b0b0d;border:1px solid var(--l);border-radius:14px}dialog::backdrop{background:#000c}dialog>*{width:100%;margin-top:10px}
+#msg{position:fixed;right:20px;bottom:20px}#msg:empty{display:none}#cr{display:none}
+.srv{position:relative;overflow:hidden;isolation:isolate;min-height:230px;justify-content:flex-end}.bn{position:absolute;inset:0;z-index:-1;background:center/cover}.bn:after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 25%,#000e 80%)}.noimg{filter:blur(16px) grayscale(1);scale:1.3}
+.set{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}.side{display:grid;gap:6px}.side button{justify-content:flex-start;background:none}.side button .tag{margin-left:auto}.stack{display:grid;gap:14px}.stack h2{display:flex;justify-content:space-between;margin-bottom:10px}.stack .row{margin-top:8px}
+
+/* ===== Animações ===== */
+:root{--ease:cubic-bezier(.16,1,.3,1)}
+nav{position:relative}
+nav::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:var(--iw,0);transform:translateX(var(--ix,0));border-radius:2px;background:var(--a);box-shadow:0 0 12px var(--a);pointer-events:none}
+nav.ready::after{transition:transform .5s var(--ease),width .5s var(--ease)}
+main{overflow-x:hidden;transition:background-color .45s}
+nav button,.side button,button,.box{transition:transform .25s var(--ease),border-color .25s,background-color .25s,color .25s,box-shadow .3s,filter .2s}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.96);transition-duration:.08s}
+nav button svg{transition:transform .35s var(--ease)}nav button:hover svg{transform:scale(1.18)}
+.grid>.box:hover,.add:hover{transform:translateY(-4px);box-shadow:0 14px 34px #0009;border-color:#ffffff55}
+.srv .bn{transition:scale .6s var(--ease)}.srv:hover .bn{scale:1.07}
+.thumb{height:120px;flex:none;border-radius:10px;background:center/cover #15151a}.thumb.sem{filter:blur(14px) brightness(.6);clip-path:inset(0 round 10px)}
+input,select{transition:border-color .25s}input:hover,select:hover{border-color:#ffffff55}
+input[type=checkbox]{transition:background-position .3s var(--ease),background-color .3s}
+.go{position:relative;overflow:hidden}
+.go::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,#0000 35%,#8886 50%,#0000 65%);translate:-110% 0;pointer-events:none}
+.go:hover::after{translate:110% 0;transition:translate .7s var(--ease)}
+dialog,dialog::backdrop{transition:opacity .3s,translate .4s var(--ease),scale .4s var(--ease),overlay .3s allow-discrete,display .3s allow-discrete}
+dialog{opacity:0;translate:0 18px;scale:.95}dialog[open]{opacity:1;translate:0;scale:1}dialog::backdrop{opacity:0}dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;translate:0 18px;scale:.95}dialog[open]::backdrop{opacity:0}}
+#msg{animation:toast .45s var(--ease)}
+@keyframes toast{from{opacity:0;transform:translateY(16px)}}
+.skel{height:300px;pointer-events:none;background:linear-gradient(100deg,#ffffff08 30%,#ffffff1c 50%,#ffffff08 70%) 0 0/300% 100%,var(--p);animation:skel 1.2s linear infinite}
+@keyframes skel{from{background-position:100% 0}to{background-position:-50% 0}}
+
+/* abertura */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#000;cursor:pointer;animation:introOut .25s .5s cubic-bezier(.7,0,.2,1) forwards}
+#intro .in{display:grid;justify-items:center;gap:22px;animation:introLift .25s .45s cubic-bezier(.7,0,.2,1) forwards}
+#intro .mark{position:relative}
+#intro img{display:block;width:120px;height:120px;border-radius:26px;animation:mark 1s var(--ease) backwards,glow 1.6s .6s ease-in-out both}
+#intro .mark::before,#intro .mark::after{content:'';position:absolute;inset:0;border:1px solid #fff;border-radius:26px;opacity:0;animation:ring 1.2s .55s var(--ease)}
+#intro .mark::after{animation-delay:.75s}
+#intro .word{display:flex;font:600 34px/1.2 Bahnschrift,'Segoe UI',sans-serif;letter-spacing:.45em;padding-left:.45em}
+#intro .word b{animation:letter .7s var(--ease) backwards;animation-delay:calc(.35s + var(--i)*.07s)}
+#intro .bar{width:220px;height:2px;border-radius:2px;background:#ffffff1c;overflow:hidden}
+#intro .bar::after{content:'';display:block;height:100%;background:#fff;transform-origin:left;animation:fill 1.5s .35s cubic-bezier(.65,0,.35,1) both}
+body.boot::before{animation:bgIn .6s .5s var(--ease) backwards}
+@keyframes mark{from{opacity:0;scale:.6;filter:blur(14px)}}
+@keyframes glow{50%{box-shadow:0 0 60px #fff6}100%{box-shadow:0 0 28px #fff3}}
+@keyframes ring{from{opacity:.7;scale:1}to{opacity:0;scale:1.9}}
+@keyframes letter{from{opacity:0;translate:0 22px;filter:blur(8px)}}
+@keyframes fill{from{transform:scaleX(0)}}
+@keyframes introLift{to{opacity:0;scale:1.18;filter:blur(10px)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+@keyframes bgIn{from{transform:scale(1.18);filter:blur(12px)}}
+body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
+@media(max-width:1100px){nav button span,.logo span{display:none}}@media(max-width:950px){.inst,.set{grid-template-columns:1fr}}
+
+/* ===== login na abertura ===== */
+#gate{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:linear-gradient(90deg,#000 15%,#0007),url(bg.jpg) center/cover;-webkit-app-region:drag;clip-path:circle(150% at 50% 45%);transition:clip-path .9s var(--ease),opacity .9s}
+#gate *{-webkit-app-region:no-drag}#gate.sai{clip-path:circle(0 at 50% 45%);opacity:0;pointer-events:none}
+.card{display:grid;justify-items:center;gap:16px;width:360px;padding:34px;text-align:center;background:#09090bd9;border:1px solid var(--l);border-radius:22px;box-shadow:0 30px 80px #000a;animation:toast .6s var(--ease)}
+.card h1{letter-spacing:.3em;padding-left:.3em}.card .go{width:100%;padding:13px}#gb[hidden]{display:none}
+.selo{position:relative}.selo img{display:block;width:96px;height:96px;border-radius:24px}
+.selo::before,.selo::after{content:'';position:absolute;inset:-6px;border:1px solid #fff6;border-radius:28px;animation:ring 2.2s var(--ease) infinite}.selo::after{animation-delay:1.1s}
+#gate.ok .card{animation:pulo .7s var(--ease)}@keyframes pulo{40%{transform:scale(1.07);box-shadow:0 0 90px #fff5}}
+.code{font:700 32px Bahnschrift,monospace;letter-spacing:.2em;padding:10px 18px;border:1px dashed #fff6;border-radius:12px;user-select:all}
+/* ===== servidores ===== */
+.srvs{display:grid;gap:16px;margin-top:16px}.srvs .srv{min-height:190px;display:flex;flex-direction:column}.srv .ic{width:64px;height:64px;image-rendering:pixelated}
+.srv .bn.sem{filter:blur(18px) brightness(.55);scale:1.2}.mini{padding:9px 14px;border:1px solid var(--l);border-radius:10px;background:var(--p);cursor:pointer;font-weight:600}
+/* ===== ajustes ===== */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.cat{flex-direction:column;align-items:flex-start;gap:4px;padding:16px}.cat svg{width:26px;height:26px;margin-bottom:8px}.cat small{color:inherit;opacity:.6}
+.cat.sel{background:var(--a);color:var(--on)}
+.painel{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.painel .largo{grid-column:1/-1}.painel .alto{grid-row:span 2}
+.painel section{display:grid;gap:12px}.painel h2{margin:0}
+.big{font:700 64px/1 Bahnschrift,sans-serif}.big small{font-size:20px;margin-left:6px}.painel input[type=range]{width:100%}.painel label .row input[type=range]{width:220px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.opts.tres{grid-template-columns:repeat(3,1fr)}
+.opt{flex-direction:column;justify-content:flex-end;padding:14px}.opt.sel{border-color:var(--a);background:#ffffff1a}.grande{padding:24px 14px}
+.tela{display:block;aspect-ratio:16/9;border:2px solid currentColor;border-radius:4px}
+.barras{display:flex;gap:4px;align-items:flex-end;height:34px}.barras i{width:8px;height:12px;border-radius:2px;background:#ffffff30}.barras i:nth-child(2){height:22px}.barras i:nth-child(3){height:34px}.barras i.on{background:var(--a)}
+.sw{flex-direction:column;justify-content:center;padding:16px;border:1px solid var(--l);border-radius:12px;text-align:center}
+.cor{width:38px;height:38px;border-radius:50%;padding:0}.cor.sel{outline:2px solid #fff;outline-offset:3px}
+.previa{display:flex;gap:14px;align-items:center;padding:14px;border-radius:12px;background:#ffffff0d}.previa img{width:56px;height:56px;border-radius:12px}.previa small{display:block}
+.pasta{margin-top:16px}
+@media(max-width:950px){.painel{grid-template-columns:1fr}.painel .alto{grid-row:auto}}
+.inicio{display:flex;gap:24px;align-items:flex-end;justify-content:space-between;min-height:100%}
+.lado{display:flex;gap:20px;align-items:flex-end}.corpo{height:320px;image-rendering:pixelated;filter:drop-shadow(0 20px 30px #000)}
+.listas{display:grid;gap:12px;width:300px}.listas h3{margin:0 0 8px}.linha{display:flex;gap:10px;align-items:center;padding:5px 0}.linha small{display:block}
+.linha i{width:36px;height:36px;flex:none;border-radius:8px;background:url(bg.jpg) center/cover;image-rendering:pixelated}.linha>div+button,.linha .end{margin-left:auto}
+.erro{max-width:640px;max-height:320px;overflow:auto;white-space:pre-wrap;font-size:11px;text-align:left;background:#000;padding:10px;border-radius:8px;user-select:text}
+/* ===== fases do botão ===== */
+.fases{display:grid;gap:10px}.fases .play,.fases .go{width:100%}.go:disabled{cursor:progress;opacity:.75;transform:none}
+.trilho{height:6px;border-radius:99px;background:#ffffff1c;overflow:hidden}.trilho i{display:block;height:100%;border-radius:99px;background:var(--a);transition:width .4s}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11px;line-height:1.25;color:var(--m);text-align:center}.passos .on{color:var(--t);font-weight:700}
+/* ===== cantos ===== */
+.box,dialog,.add{border-radius:20px}button,input,select,.mini,.erro{border-radius:14px}.cover,.thumb,.ic{border-radius:14px}.tag,.cor{border-radius:99px}
+.mod{display:flex;gap:14px;align-items:center;margin-top:12px}.mod.off .ic,.mod.off .info{opacity:.45}.mod .info{flex:1;min-width:0}.mod .info p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* modo leve: sem efeitos caros */
+body.noanim *{box-shadow:none!important;filter:none!important;backdrop-filter:none!important}body.noanim .grid>.box{content-visibility:auto;contain-intrinsic-size:auto 300px}
+</style></head><body><div id="intro" aria-hidden="true"><div class="in"><div class="mark"><img src="icon.png" alt=""></div><div class="word"><b style="--i:0">F</b><b style="--i:1">A</b><b style="--i:2">L</b><b style="--i:3">L</b><b style="--i:4">E</b><b style="--i:5">N</b></div><div class="bar"></div></div></div><div id="gate"><div class="card"><div class="selo"><img id="gimg" src="icon.png" alt=""></div><h1 id="gt">FALLEN</h1><p id="gp">Conectando…</p><div id="gc"></div><button class="go" id="gb" data-a="login" hidden></button></div></div><nav id="n"></nav><div id="cr"></div><main id="m"></main><dialog id="d"></dialog><div id="msg" class="box" role="status"></div><script>
+const ponte=window.api||{call:async()=>{throw Error('Preview only: build the .exe to use this')},on(){}};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,v)=>{try{return JSON.parse(localStorage['fallen_'+k])}catch{return v}},put=(k,v)=>{try{localStorage['fallen_'+k]=JSON.stringify(v)}catch{}};
+let insts=get('inst',[]),servers=get('servers',[]),prefs={ram:4,hide:false,boot:false,rpc:true,lang:'en',accent:'#ffffff',anim:true,...get('prefs',{})};
+if(prefs.accent=='#e5484d')prefs.accent='#ffffff';
+let iq='',filt='',user=null,page='play',type='mod',q='',req=0,tm;
+const V='1.19.2 1.19.3 1.19.4 1.20 1.20.1 1.20.2 1.20.3 1.20.4 1.20.5 1.20.6 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.7 1.21.8 1.21.9 1.21.10 1.21.11'.split(' ').reverse();
+const T={play:['Play','Jogar','Jugar'],inst:['Instances','Instâncias','Instancias'],mods:['Modrinth','Modrinth','Modrinth'],shaders:['Shaders','Shaders','Shaders'],servers:['Servers','Servidores','Servidores'],settings:['Settings','Ajustes','Ajustes'],login:['Sign in with Microsoft','Entrar com Microsoft','Entrar con Microsoft'],new:['New instance','Nova instância','Nueva instancia'],none:['Create an instance first','Crie uma instância primeiro','Crea una instancia primero'],name:['Name','Nome','Nombre'],create:['Create','Criar','Crear'],cancel:['Cancel','Cancelar','Cancelar'],use:['Select','Selecionar','Elegir'],del:['Delete','Excluir','Eliminar'],search:['Search and press Enter','Busque e aperte Enter','Busca y pulsa Enter'],install:['Install','Instalar','Instalar'],textures:['Textures','Texturas','Texturas'],add:['Add','Adicionar','Añadir'],copy:['Copy IP','Copiar IP','Copiar IP'],done:['Done','Pronto','Listo'],wait:['Please wait…','Aguarde…','Espera…'],lang:['Language','Idioma','Idioma'],ram:['RAM (GB)','Memória RAM (GB)','Memoria RAM (GB)'],hide:['Hide launcher while playing','Ocultar o launcher no jogo','Ocultar el launcher al jugar'],boot:['Open when the PC starts','Abrir ao ligar o PC','Abrir al encender el PC'],rpc:['Show on Discord','Mostrar no Discord','Mostrar en Discord'],accent:['Accent color','Cor de destaque','Color de acento'],news:['26 HUD and game modules. Press Right Shift in game.','26 módulos de HUD e jogo. Aperte Shift direito no jogo.','26 módulos de HUD y juego. Pulsa Shift derecho en el juego.'],code:['Enter this code on the page that opened (already copied):','Digite este código na página que abriu (já copiado):','Escribe este código en la página abierta (ya copiado):'],player:['Player','Jogador','Jugador']};
+const L=()=>['en','pt','es'].indexOf(prefs.lang),tx=(...a)=>a[L()],t=k=>T[k][L()];
+const MSG=[['Baixando Java','Downloading Java','Descargando Java'],['Baixando','Downloading','Descargando'],['Jogo fechado','Game closed','Juego cerrado'],['O jogo fechou com erro','The game crashed with error','El juego falló con error'],['Sem ClickGUI: falta','ClickGUI missing:','Falta el ClickGUI:'],['Entre com a Microsoft primeiro','Sign in with Microsoft first','Inicia sesión con Microsoft primero'],['O jogo já está abrindo','The game is already starting','El juego ya se está abriendo'],['Instância ou versão inválida','Invalid instance or version','Instancia o versión no válida'],['O Fabric não suporta essa versão','Fabric does not support this version','Fabric no admite esta versión'],['Sem arquivo para','No file for','No hay archivo para'],['Falha no download','Download failed','Falló la descarga'],['Use uma instância Fallen para mods e shaders','Use a Fallen instance for mods and shaders','Usa una instancia Fallen para mods y shaders'],['Não consegui baixar o Java','Could not download Java','No se pudo descargar Java'],['O código expirou','The code expired','El código expiró'],['O jogo não abriu. Confira o Java.','The game did not start. Check Java.','El juego no abrió. Revisa Java.']];
+const tr=s=>{const i=L();if(i==1)return s;const m=MSG.find(x=>s.startsWith(x[0]));return m?m[i?2:1]+s.slice(m[0].length):s};
+function say(s){$('msg').textContent=s;clearTimeout(tm);tm=setTimeout(()=>$('msg').textContent='',4000)}
+const err=e=>say(tr(e.message.replace(/^.*?Error: /,''))),cur=()=>insts.at(-1);
+const D={crown:'M3 8l5 4 4-7 4 7 5-4-2 11H5z',play:'M7 4l13 8-13 8z',inst:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',mods:'M4 7h5a3 3 0 1 1 6 0h5v13H4z',shaders:'M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3',servers:'M4 4h16v6H4zM4 14h16v6H4zM8 7h.1M8 17h.1',settings:'M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4'};
+const I=k=>`<svg viewBox="0 0 24 24"><path d="${D[k]}"/></svg>`;
+const SUB={inst:['Each instance has its own mods and worlds.','Cada instância tem seus mods e mundos.','Cada instancia tiene sus mods y mundos.'],mods:['Mods from Modrinth for your instance.','Mods do Modrinth para sua instância.','Mods de Modrinth para tu instancia.'],shaders:['Shaders and textures from Modrinth.','Shaders e texturas do Modrinth.','Shaders y texturas de Modrinth.'],servers:['Your favorite servers.','Seus servidores favoritos.','Tus servidores favoritos.'],settings:['Make the launcher yours.','Deixe o launcher do seu jeito.','Deja el launcher a tu gusto.']};
+/* categorias de mods do próprio Modrinth */
+const CATM=[['','All','Todos','Todos'],['optimization','Optimization','Otimização','Optimización'],['utility','Utility','Utilidades','Utilidad'],['adventure','Adventure','Aventura','Aventura'],['equipment','Equipment','Equipamentos','Equipamiento'],['decoration','Decoration','Decoração','Decoración'],['game-mechanics','Mechanics','Mecânicas','Mecánicas'],['mobs','Mobs','Criaturas','Criaturas'],['worldgen','World gen','Geração de mundo','Generación'],['technology','Technology','Tecnologia','Tecnología'],['magic','Magic','Magia','Magia'],['storage','Storage','Armazenamento','Almacenamiento'],['food','Food','Comida','Comida'],['transportation','Transport','Transporte','Transporte'],['management','Management','Gerenciamento','Gestión'],['social','Social','Social','Social'],['minigame','Minigames','Minijogos','Minijuegos'],['library','Libraries','Bibliotecas','Librerías'],['economy','Economy','Economia','Economía'],['cursed','Cursed','Malucos','Raros']];
+let catm='';
+const chips=()=>page!='mods'?'':`<div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:14px">${CATM.map(([k,...n])=>`<button class="${k==catm?'go':''}" data-catm="${k}">${n[L()]}</button>`).join('')}</div>`;
+const browse=()=>cur()?`<div class="row">${page=='shaders'?`<button data-type="shader">Shaders</button><button data-type="resourcepack">${t('textures')}</button>`:''}<input id="q" value="${esc(q)}" placeholder="${t('search')}" style="flex:1"><span class="tag">Minecraft ${esc(cur().version)}</span></div>${chips()}<div class="grid" id="g"></div>`:`<div class="box"><p>${t('none')}</p></div>`;
+const back=()=>`<div class="row" style="margin-bottom:12px"><button data-go="inst">← ${tx('Back','Voltar','Volver')}</button></div>`;
+const P={
+play:()=>`<div class="inicio"><div class="home"><h1>${esc(user||t('player'))}</h1>${cur()?`<div class="box row"><div><h3>${esc(cur().name)}</h3><small>${esc(cur().loader)} ${esc(cur().version)}</small></div><button class="end" data-go="inst" title="${t('inst')}">${I('inst')}</button></div>${fases('play')}`:`<p>${t('none')}</p><button class="go play" data-a="new">+ ${t('new')}</button>`}</div>
+<div class="listas"><section class="box"><h3>${t('servers')}</h3>${servers.slice(0,3).map(([n,ip])=>`<div class="linha"><i style="background-image:${css_url(vistos[ip]?.icon||'icon.png')}"></i><div><b>${esc(n)}</b><small>${esc(ip)}</small></div><button class="end" data-join="${esc(ip)}">${tx('Join','Entrar','Entrar')}</button></div>`).join('')}<button data-go="servers">+ ${tx('Add server','Adicionar servidor','Añadir servidor')}</button></section></div></div>`,
+inst:()=>{const c=cur();if(vm&&c)return telaMods(c);return`<div class="${c?'inst':''}"><div><div class="row"><input id="iq" placeholder="${t('find')}" value="${esc(iq)}" style="flex:1">${['','Fallen','Vanilla'].map(f=>`<button class="${f==filt?'go':''}" data-filt="${f}">${f||t('all')}</button>`).join('')}</div><div class="grid">${insts.map((i,n)=>[i,n]).sort((a,b)=>a[0].id.localeCompare(b[0].id)).filter(([i])=>!filt||i.loader==filt).map(([i,n])=>`<div class="box tile ${i==c?'sel':''}" data-pick="${n}" data-name="${esc(i.name.toLowerCase())}" tabindex="0" style="${i.img?esc_(i.img):''}" ${i.name.toLowerCase().includes(iq)?'':'hidden'}><div class="row"><span class="tag">${esc(i.version)}</span><span class="tag end">${esc(i.loader)}</span></div><div class="row"><h2>${esc(i.name)}</h2><button class="end" data-mods="${n}">${tx('View mods','Ver mods','Ver mods')}</button><button class="go" data-run="${n}" title="${t('play')}">${I('play')}</button></div></div>`).join('')}<button class="add" data-a="new">+ ${t('new')}</button></div></div>${c?`<aside class="box stack"><div class="cover" style="${c.img?esc_(c.img):''}"></div><div class="row"><label class="mini">${tx('Change photo','Trocar foto','Cambiar foto')}<input type="file" id="ifoto" accept="image/*" hidden></label>${c.img?`<button data-a="semfoto">${tx('Remove','Remover','Quitar')}</button>`:''}</div><h2>${esc(c.name)}<span class="tag">${esc(c.loader)}</span></h2><div><label>${t('target')}<select id="iv">${V.map(v=>`<option ${v==c.version?'selected':''}>${v}</option>`).join('')}</select></label><label>${t('res')}<select id="res">${['1280x720','1600x900','1920x1080'].map(v=>`<option ${v==prefs.res?'selected':''}>${v}</option>`).join('')}</select></label><label>${t('ram')}<span class="tag">${prefs.ram} GB</span></label><input id="ram" type="range" min="2" max="16" value="${prefs.ram}" style="width:100%"><p>${t('vnote')}</p></div>${fases()}<button data-mods="${insts.length-1}">${tx('View mods','Ver mods','Ver mods')}</button><button data-a="folder">${t('open')}</button><button data-del="${insts.length-1}">${t('del')}</button></aside>`:''}</div>`},
+mods:browse,shaders:browse,
+servers:()=>`<div class="box row"><input id="sn" placeholder="${t('name')}"><input id="si" placeholder="IP" style="flex:1"><label>Banner<input type="file" id="sb" accept="image/*"></label><button class="go" data-a="add">+ ${t('add')}</button></div><div class="srvs">${servers.map(([n,ip,b],k)=>{const x=vistos[ip]||{},f=b||x.banner;return`<div class="box srv"><div class="bn ${f?'':'sem'}" style="background-image:${css_url(f||x.icon||'bg.jpg')}"></div><div class="row"><img class="ic" alt="" src="${esc(x.icon||'https://api.mcsrvstat.us/icon/'+encodeURIComponent(ip))}" data-alt="https://api.mcstatus.io/v2/icon/${encodeURIComponent(ip)}" data-n="${esc(n)}"><div><h3>${esc(n)}</h3><small>${esc(ip)}</small></div><button class="go end" data-copy="${esc(ip)}">${t('copy')}</button><label class="mini">Banner<input type="file" data-sb="${k}" accept="image/*" hidden></label><button data-rm="${k}">${t('del')}</button></div></div>`}).join('')}</div>`,
+settings:()=>`<div class="grid"><div class="box"><label>${t('lang')}<select id="lang">${[['en','English'],['pt','Português'],['es','Español']].map(([v,n])=>`<option value="${v}" ${v==prefs.lang?'selected':''}>${n}</option>`).join('')}</select></label><label>${t('accent')}<input id="accent" type="color" value="${prefs.accent}"></label></div><div class="box">${['hide','boot','rpc','anim'].map(k=>`<label>${t(k)}<input id="${k}" type="checkbox" ${prefs[k]?'checked':''}></label>`).join('')}</div><div class="box"><label>${t('ram')}<span class="tag">${prefs.ram} GB</span></label><input id="ram" type="range" min="2" max="16" value="${prefs.ram}"></div><div class="box"><label>${t('bg')}<input type="file" id="bgf" accept="image/*"></label><button data-a="bgr">${t('reset')}</button></div></div>`};
+let bg=get('bg',null);
+// modo leve ligado uma vez, também para quem já tinha o launcher
+if(!prefs.lite){Object.assign(prefs,{lite:1,hide:true,ram:2});put('prefs',prefs)}
+// devolve a abertura e as animações que a versão anterior desligou
+if(!prefs.v36){prefs.v36=1;servers=servers.filter(([,ip])=>!['mc.hypixel.net','play.wynncraft.com','play.mccisland.net'].includes(ip));put('servers',servers);put('prefs',prefs)}
+if(!prefs.v32){prefs.v32=1;prefs.anim=true;put('prefs',prefs)}
+Object.assign(T,{bg:['Background','Fundo','Fondo'],reset:['Reset','Restaurar','Restablecer']});
+function setBg(u){document.body.style.setProperty('--bg',`linear-gradient(#0008,#0008),url("${u}")`)}
+function mcBg(){if(bg)return setBg(bg);document.body.style.removeProperty('--bg')}
+function pickImg(file,w,done){const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=Math.min(w,i.width);c.height=i.height*c.width/i.width;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);done(c.toDataURL('image/jpeg',.82))};i.src=URL.createObjectURL(file)}
+// imagens: capa do projeto e reserva quando a foto não carrega
+const css_url=u=>`url('${esc(String(u).replace(/'/g,'%27'))}')`;
+const letra=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" fill="#26262c"/><text x="24" y="32" font-family="sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">${esc((String(n).trim()[0]||'?').toUpperCase())}</text></svg>`);
+const capa=h=>h.featured_gallery||h.gallery?.[0];
+document.addEventListener('error',e=>{const x=e.target;if(x.tagName!='IMG'||!x.classList.contains('ic'))return;
+ if(x.dataset.alt){x.src=x.dataset.alt;delete x.dataset.alt}else if(x.dataset.n!==undefined){x.src=letra(x.dataset.n);delete x.dataset.n}},true);
+const vistos={};
+async function banner(v){const[n,ip]=v;if(ip in vistos)return;vistos[ip]={};
+ try{vistos[ip]=await ponte.call('server',n,ip)||{};if(page=='servers'||page=='play')render()}catch{}}
+Object.assign(D,{perf:'M4 18a8 8 0 1 1 16 0M12 18l4-6',video:'M3 5h18v12H3zM8 21h8',diag:'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',discord:'M4 5h16v11H9l-5 4z',fps:'M13 2L4 14h7l-1 8 9-12h-7z',launcher:D.settings});
+const W='perf:Performance|Desempenho|Rendimiento;video:Graphics|Gráficos|Gráficos;diag:Diagnostics|Diagnóstico|Diagnóstico;discord:Discord|Discord|Discord;fps:Boost FPS|Otimizar FPS|Optimizar FPS;launcher:Launcher|Launcher|Launcher;presets:Presets|Predefinições|Preajustes;res:Window size|Resolução da janela|Resolución de ventana;java:Java runtime|Ambiente Java|Entorno Java;ready:Ready|Pronto|Listo;later:Downloads on first play|Baixa ao jogar|Se descarga al jugar;target:Target version|Versão alvo|Versión objetivo;folder:Instance folder|Pasta da instância|Carpeta de la instancia;open:Open folder|Abrir pasta|Abrir carpeta;renderDistance:Render distance|Distância de renderização|Distancia de renderizado;simulationDistance:Simulation distance|Distância de simulação|Distancia de simulación;maxFps:Max FPS (260 = unlimited)|FPS máximo (260 = sem limite)|FPS máximo (260 = sin límite);enableVsync:VSync|VSync|VSync;fullscreen:Fullscreen|Tela cheia|Pantalla completa;entityShadows:Entity shadows|Sombras de entidades|Sombras de entidades;particles:Particles (0 all, 2 minimal)|Partículas (0 todas, 2 mínimo)|Partículas (0 todas, 2 mínimo);guiScale:GUI scale (0 = auto)|Escala da interface (0 = auto)|Escala de interfaz (0 = auto);note:Only what you change is written to options.txt when you play.|Só o que você mudar é gravado no options.txt ao jogar.|Solo lo que cambies se guarda en options.txt al jugar.;max:Max FPS|FPS máximo|FPS máximo;bal:Balanced|Equilibrado|Equilibrado;qual:Quality|Qualidade|Calidad;boost:Install performance mods|Instalar mods de desempenho|Instalar mods de rendimiento;cpu:Processor|Processador|Procesador;mem:Memory total / free|Memória total / livre|Memoria total / libre;sys:System|Sistema|Sistema;exe:Available in the .exe|Disponível no .exe|Disponible en el .exe';
+W.split(';').forEach(x=>{const[k,v]=x.split(':');T[k]=v.split('|')});
+prefs.res??='1280x720';prefs.video??={};let tab='perf',info=null,infoKey=null;
+const PROF={max:{renderDistance:8,simulationDistance:5,maxFps:260,enableVsync:false,entityShadows:false,particles:2},bal:{renderDistance:12,simulationDistance:8,maxFps:260,enableVsync:false,entityShadows:true,particles:1},qual:{renderDistance:20,simulationDistance:12,maxFps:120,enableVsync:true,entityShadows:true,particles:0}};
+const row=(a,b)=>`<label><span>${a}</span>${b}</label>`,tog=(id,v)=>`<input type="checkbox" id="${id}" ${v?'checked':''}>`,card=(h,b)=>`<div class="box"><h2>${h}</h2>${b}</div>`,tag=v=>`<span class="tag">${esc(v)}</span>`;
+const pickb=(attr,list,sel)=>`<div class="row">${list.map(([v,n])=>`<button class="${v==sel?'go':''}" data-${attr}="${v}">${n}</button>`).join('')}</div>`;
+const slider=(k,min,max,def,step=1)=>{const v=prefs.video[k]??def;return row(t(k),`<span class="row"><input type="range" id="v_${k}" min="${min}" max="${max}" step="${step}" value="${v}">${tag(v)}</span>`)};
+const sw=(k,on)=>`<label class="sw"><span>${t(k.replace('v_',''))}</span>${tog(k,on)}</label>`;
+const escolha=(attr,v,sel,titulo,sub='',extra='')=>`<button class="opt ${v==sel?'sel':''}" data-${attr}="${v}">${extra}<b>${titulo}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+const painel=(h,b,c='')=>`<section class="box ${c}"><h2>${h}</h2>${b}</section>`;
+const SEC={
+perf:()=>painel('RAM',`<div class="big">${prefs.ram}<small>GB</small></div><input id="ram" type="range" min="2" max="16" value="${prefs.ram}"><div class="opts">${[2,3,4,6].map(n=>escolha('ram',n,prefs.ram,n+' GB')).join('')}</div>`,'alto')+painel(t('res'),`<div class="opts">${['1280x720','1600x900','1920x1080'].map((v,i)=>escolha('res',v,prefs.res,v,'',`<i class="tela" style="width:${44+i*12}px"></i>`)).join('')}</div>`)+painel(t('java'),row('Java '+(info?.java??''),tag(info?t(info.ready?'ready':'later'):t('exe')))+row(t('target'),tag(cur()?cur().loader+' · '+cur().version:'—'))+`<button data-a="reset">${t('reset')}</button>`),
+video:()=>painel(t('video'),slider('renderDistance',2,32,12)+slider('simulationDistance',5,32,12)+slider('maxFps',30,260,120,10)+slider('particles',0,2,0)+slider('guiScale',0,4,0),'largo')+painel('On / Off',`<div class="opts">${['enableVsync','fullscreen','entityShadows'].map(k=>sw('v_'+k,String(prefs.video[k])=='true')).join('')}</div><p>${t('note')}</p>`,'largo'),
+diag:()=>info?[[t('cpu'),info.cores,info.cpu],[t('mem'),info.ram+' GB',info.free+' GB'],[t('sys'),info.os.split(' ')[0].replace('Windows_NT','Windows'),info.os]].map(([a,n,d])=>painel(esc(a),`<div class="big">${esc(n)}</div><p>${esc(d)}</p>`)).join(''):painel(t('diag'),`<p>${t('exe')}</p>`,'largo'),
+discord:()=>painel('Discord',`<div class="previa">${'<img src="icon.png" alt="">'}<div><b>Fallen Client</b><small>${prefs.rpc?'No launcher':'—'}</small></div></div>`+sw('rpc',prefs.rpc),'largo'),
+fps:()=>painel(t('fps'),`<div class="opts tres">${['max','bal','qual'].map((k,i)=>`<button class="opt grande" data-prof="${k}"><span class="barras">${[1,2,3].map(n=>`<i class="${n<=3-i?'on':''}"></i>`).join('')}</span><b>${t(k)}</b><small>${PROF[k].renderDistance} chunks</small></button>`).join('')}</div><p>${t('note')}</p>`,'largo')+painel('Sodium + Lithium',`<div class="row">${['Sodium','Lithium','FerriteCore','Entity Culling','ImmediatelyFast'].map(tag).join('')}</div><button class="go" data-a="boost">${t('boost')}</button>`,'largo'),
+launcher:()=>painel(t('accent'),`<div class="row">${['#ffffff','#e5484d','#8b5cf6','#3b82f6','#22a06b','#f59e0b'].map(c=>`<button class="cor ${c==prefs.accent?'sel':''}" data-cor="${c}" style="background:${c}" title="${c}"></button>`).join('')}<input id="accent" type="color" value="${prefs.accent}"></div>`)+painel(t('lang'),`<select id="lang">${[['en','English'],['pt','Português'],['es','Español']].map(([v,n])=>`<option value="${v}" ${v==prefs.lang?'selected':''}>${n}</option>`).join('')}</select>`)+painel('Launcher',`<div class="opts">${['hide','boot','anim'].map(k=>sw(k,prefs[k])).join('')}</div>`,'largo')+painel(t('bg'),`<div class="cover"></div><div class="row"><input type="file" id="bgf" accept="image/*"><button data-a="bgr">${t('reset')}</button></div>`,'largo')};
+const GRUPOS={perf:['perf','fps'],video:['video'],launcher:['launcher','discord','diag']};
+P.settings=()=>{const badge={perf:prefs.ram+' GB',video:prefs.res,diag:info?info.cores+' CPU':'PC',discord:prefs.rpc?['ON','Ligado','Sí'][L()]:['OFF','Desligado','No'][L()],fps:'Sodium',launcher:prefs.lang.toUpperCase()};
+return`<div class="cats">${Object.keys(GRUPOS).map(k=>`<button class="cat ${k==tab?'sel':''}" data-tab="${k}">${I(k)}<b>${t(k)}</b><small>${badge[k]}</small></button>`).join('')}</div><div class="stack painel">${GRUPOS[tab].map(k=>SEC[k]()).join('')}</div><div class="row pasta"><small>${t('folder')}: ${esc(info?.folder||t('exe'))}</small><button class="end" data-a="folder">${t('open')}</button></div>`};
+async function boost(){if(!cur())return say(t('none'));say(t('wait'));let fail=null;for(const id of['sodium','lithium','ferrite-core','entityculling','immediatelyfast']){try{await ponte.call('install',id,'mod',cur())}catch(e){fail=e}}fail?err(fail):say(t('done'))}
+Object.assign(T,{all:['All','Todas','Todas'],find:['Search instance','Buscar instância','Buscar instancia'],vnote:['Mods already installed may not work after changing the version. RAM and window size apply to all instances.','Mods já instalados podem não funcionar ao trocar de versão. RAM e janela valem para todas as instâncias.','Los mods instalados pueden fallar al cambiar de versión. RAM y ventana valen para todas las instancias.']});
+/* ===== Animações ===== */
+Object.assign(T,{anim:['Animations','Animações','Animaciones']});
+const EASE='cubic-bezier(.16,1,.3,1)',NAV=['play','inst','mods','shaders','servers','settings'];
+const BLOCOS='.head,.home>*,.inst>div>.row,.inst .grid>*,aside,.side,.stack>*,#m>.box,#m>.row,.grid:not(#g):not(.inst .grid)>*';
+let fx=null,leaving=null;
+// anima os elementos em cascata; se a tela for redesenhada no meio, continua de onde estava
+function play(){if(!fx||!prefs.anim)return;const past=performance.now()-fx.t0;if(past>fx.wait+1100){fx=null;return}
+ document.querySelectorAll(fx.sel).forEach((el,i)=>el.animate([{opacity:0,translate:`${fx.x}px ${fx.y}px`,scale:'.97'},{opacity:1,translate:'0 0',scale:'1'}],{duration:550,delay:fx.wait+Math.min(i,12)*45-past,easing:EASE,fill:'backwards'}))}
+function enter(sel=BLOCOS,x=0,y=22,wait=0){fx={sel,x,y,wait,t0:performance.now()};play()}
+function pill(){const b=$('n').querySelector('.on');if(!b)return;$('n').style.setProperty('--ix',b.offsetLeft+'px');$('n').style.setProperty('--iw',b.offsetWidth+'px')}
+// troca de categoria: a tela atual sai para um lado e a nova entra pelo outro
+async function go(p){if(p==page&&!leaving)return;const dir=NAV.indexOf(p)>NAV.indexOf(page)?1:-1,m=$('m'),id=Symbol();
+ $('n').querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go==p));pill();
+ leaving?.a?.cancel();leaving={id};
+ if(prefs.anim){leaving.a=m.animate({opacity:[1,0],translate:['0 0',`${-36*dir}px 0`]},{duration:120,easing:'ease-in',fill:'forwards'});
+  await leaving.a.finished.catch(()=>{});if(leaving?.id!=id)return}
+ page=p;type=page=='shaders'?'shader':'mod';q='';fx=null;render();m.scrollTop=0;leaving.a?.cancel();leaving=null;enter(BLOCOS,44*dir,10)}
+function abrir(){const i=$('intro');if(!prefs.anim){i.remove();pill();return}
+ document.body.classList.add('boot');let done=false;
+ const fim=()=>{if(done)return;done=true;i.remove()};
+ i.onanimationend=e=>{if(e.target==i)fim()};
+ i.onclick=()=>{fim();document.body.classList.remove('boot');enter()};
+ enter('.logo,nav button,'+BLOCOS,0,26,500);
+ setTimeout(()=>document.body.classList.remove('boot'),1200)}
+addEventListener('resize',pill);document.fonts?.ready.then(pill);
+function render(){put('inst',insts);put('prefs',prefs);put('servers',servers);document.documentElement.lang=prefs.lang;document.documentElement.style.setProperty('--a',prefs.accent);const h=parseInt(prefs.accent.slice(1),16);document.documentElement.style.setProperty('--on',(h>>16)*.3+(h>>8&255)*.59+(h&255)*.11>140?'#000':'#fff');document.body.dataset.p=page;document.body.classList.toggle('noanim',!prefs.anim);
+$('n').innerHTML=`<div class="logo"><img src="icon.png" width="32" height="32" alt="Fallen"><span>FALL<i>EN</i></span></div>`+['play','inst','mods','shaders','servers','settings'].map(p=>`<button data-go="${p}" title="${t(p)}" class="${p==page?'on':''}">${I(p)}<span>${t(p)}</span></button>`).join('')+`<button class="u" data-a="login">${user?`<img alt="" src="${head||'icon.png'}">${esc(user)}`:t('login')}</button>`;
+$('m').innerHTML=(page=='play'?'':`<div class="head"><div class="ico">${I(page)}</div><div><h1>${t(page)}</h1><p>${SUB[page][L()]}</p></div></div>`)+P[page]();load();play();pill();requestAnimationFrame(()=>$('n').classList.add('ready'));if(page=='settings'&&infoKey!=(cur()?.id||'-')){infoKey=cur()?.id||'-';ponte.call('info',cur()).then(x=>{info=x;render()}).catch(()=>{})}if(page=='servers'||page=='play')servers.forEach(banner)}
+async function load(mais){const g=$('g');if(!g)return;const n=++req;$('mais')?.remove();if(mais!==true){pag=0;g.innerHTML='<div class="box skel"></div>'.repeat(8)}else pag+=24;
+try{const r=await fetch('https://api.modrinth.com/v2/search?limit=24&offset='+pag+'&index='+(q?'relevance':'downloads')+'&query='+encodeURIComponent(q)+'&facets='+encodeURIComponent(JSON.stringify([['project_type:'+type],['versions:'+cur().version],...(type=='mod'?[['categories:fabric']]:[]),...(type=='mod'&&catm?[['categories:'+catm]]:[])])));const j=await r.json();if(n!=req)return;
+const antes=pag?g.children.length:0,cards=j.hits.map(h=>`<div class="box"><div class="thumb ${capa(h)?'':'sem'}" style="background-image:${capa(h)?css_url(capa(h))+',url(bg.jpg)':h.icon_url?css_url(h.icon_url)+',url(bg.jpg)':'url(bg.jpg)'}"></div><div class="row" style="flex-wrap:nowrap"><img class="ic" src="${esc(h.icon_url||letra(h.title))}" data-n="${esc(h.title)}" alt=""><div><h3>${esc(h.title)}</h3><small>${esc(h.author)}</small></div></div><p class="clamp">${esc(h.description)}</p><div class="row"><small>↓ ${h.downloads.toLocaleString('en',{notation:'compact'})}</small><button class="go end" data-dl="${esc(h.project_id)}">${t('install')}</button></div></div>`).join('');if(pag)g.insertAdjacentHTML('beforeend',cards);else g.innerHTML=cards||'—';
+if(pag+j.hits.length<j.total_hits)g.insertAdjacentHTML('afterend',`<button id="mais" data-a="mais">${['Load more','Carregar mais','Cargar más'][L()]} (${(j.total_hits-pag-j.hits.length).toLocaleString('pt-BR')})</button>`);
+if(prefs.anim)[...g.children].slice(antes).forEach((el,i)=>el.animate({opacity:[0,1],translate:['0 24px','0 0'],scale:['.96','1']},{duration:500,delay:Math.min(i,12)*40,easing:EASE,fill:'backwards'}))}catch{if(pag){pag-=24;say(tr('Falha no download'));g.insertAdjacentHTML('afterend','<button id="mais" data-a="mais">Tentar de novo</button>')}else g.textContent=tr('Falha no download')}}
+async function run(extra){if(!cur())return say(t('none'));if(jogo)return say(tr('O jogo já está abrindo'));try{await ponte.call('play',cur(),prefs.ram,{res:prefs.res,video:prefs.video,...extra})}catch(e){err(e)}}
+let pag=0,erro='',head='';
+/* ===== fases do botão Jogar ===== */
+let jogo=null,vm=false,lista=null;
+const FASES=[['Collecting data','Coletando dados','Recopilando datos'],['Syncing assets','Sincronizando assets','Sincronizando assets'],['Starting','Abrindo','Abriendo'],['Game open','Jogo aberto','Juego abierto']];
+function miolo(cls){const b=`go ${cls}`;if(!jogo)return`<button class="${b}" data-a="play">${I('play')}${t('play')}</button>`;
+ const aberto=jogo.n==3,pct=aberto?100:(jogo.n+jogo.pct)*25;
+ return(aberto?`<button class="${b}" data-a="stop">✕ ${['Close','Fechar','Cerrar'][L()]}</button>`:`<button class="${b}" disabled>${FASES[jogo.n][L()]}…</button>`)+`<div class="trilho"><i style="width:${pct}%"></i></div><div class="passos">${FASES.map((f,n)=>`<span class="${n==jogo.n?'on':''}">${f[L()]}</span>`).join('')}</div>${jogo.det&&jogo.n==1?`<small>${esc(jogo.det)}</small>`:''}`}
+const fases=(cls='')=>`<div class="fases" data-cls="${cls}">${miolo(cls)}</div>`;
+ponte.on('fase',f=>{jogo=f.n==null?null:f;document.querySelectorAll('.fases').forEach(x=>x.innerHTML=miolo(x.dataset.cls))});
+/* ===== mods da instância ===== */
+function telaMods(c){const fallen=c.loader=='Fallen';return`<div class="row"><button data-a="voltar">← ${['Back','Voltar','Volver'][L()]}</button><h2>Mods: ${esc(c.name)}</h2><span class="tag">${esc(c.version)}</span><button class="end" data-a="folder">${t('open')}</button>${fallen?`<button class="go" data-go="mods">+ ${tx('Add mods','Adicionar mods','Añadir mods')}</button><button data-go="shaders">Shaders</button>`:''}</div>`+
+(!fallen?`<div class="box mod">${tx('Vanilla instances do not load mods.','Instâncias Vanilla não carregam mods.','Vanilla no carga mods.')}</div>`:lista==null?`<div class="box mod">${t('wait')}</div>`:!lista.length?`<div class="box mod">${tx('No mods installed.','Nenhum mod instalado.','Sin mods.')}</div>`:lista.map(m=>`<div class="box mod ${m.on?'':'off'}"><img class="ic" alt="" src="${esc(m.icon||letra(m.name))}"><div class="info"><h3>${esc(m.name)} <small>${esc(m.version)}</small></h3><p>${esc(m.desc)}</p></div>${m.fixed?`<span class="tag">${tx('Required','Necessário','Necesario')}</span>`:`<button data-tog="${esc(m.file)}">${m.on?tx('Disable','Desativar','Desactivar'):tx('Enable','Ativar','Activar')}</button><button data-uni="${esc(m.file)}">${tx('Uninstall','Desinstalar','Desinstalar')}</button>`}</div>`).join(''))}
+async function lerMods(){const c=cur();try{const l=await ponte.call('mods',c);if(c!=cur())return;lista=l}catch(e){lista=[];err(e)}render()}
+const preparar=i=>i.loader=='Fallen'&&ponte.call('prepare',i).then(()=>{if(vm&&i==cur())lerMods()}).catch(err);
+const esc_=u=>esc(`background-image:linear-gradient(#0000 30%,#000 85%),${css_url(u)};background-position:center;background-size:cover`);
+async function carregarSkin(){try{const u=await ponte.call('skin');if(!u)return;const i=new Image();i.src=u;await i.decode();
+ const tela=(w,h,partes)=>{const c=document.createElement('canvas');c.width=w*10;c.height=h*10;const g=c.getContext('2d');g.imageSmoothingEnabled=false;for(const[sx,sy,sw,sh,x,y]of partes)if(sy+sh<=i.height)g.drawImage(i,sx,sy,sw,sh,x*10,y*10,sw*10,sh*10);return c.toDataURL()};
+ head=tela(8,8,[[8,8,8,8,0,0],[40,8,8,8,0,0]]);
+ render()}catch{}}
+const pick=n=>insts.push(...insts.splice(+n,1));
+document.onclick=async e=>{const b=e.target.closest('button,[data-pick]');if(!b)return;const d=b.dataset;
+if(d.catm!==undefined){catm=d.catm;document.querySelectorAll('[data-catm]').forEach(x=>x.classList.toggle('go',x.dataset.catm==catm));load()}
+else if(d.go){const era=vm;vm=false;if(era&&d.go==page)render();else go(d.go)}
+else if(d.mods!==undefined){pick(d.mods);vm=true;lista=null;render();if(cur().loader=='Fallen')lerMods()}
+else if(d.a=='voltar'){vm=false;render()}
+else if(d.tog){try{await ponte.call('modToggle',cur(),d.tog)}catch(x){err(x)}lerMods()}
+else if(d.uni){if(!d.sim){d.sim=1;b.textContent='Confirmar?';return}try{await ponte.call('modRemove',cur(),d.uni)}catch(x){err(x)}lerMods()}
+else if(d.a=='stop')ponte.call('stop').catch(err);
+else if(d.type){type=d.type;load()}
+else if(d.a=='login')entrarMS();
+else if(d.a=='play')run();
+else if(d.a=='mais')load(true);
+else if(d.join)run({server:d.join});
+else if(d.a=='semgui'){$('d').close();run({safe:true})}
+else if(d.a=='copiaerro'){navigator.clipboard.writeText(erro);say(t('done'))}
+else if(d.a=='semfoto'){delete cur().img;render()}
+else if(d.a=='new'){$('d').innerHTML=`<h2>${t('new')}</h2><input id="nm" placeholder="${t('name')}"><select id="ver">${V.map(v=>`<option>${v}</option>`).join('')}</select><select id="ld"><option>Fallen</option><option>Vanilla</option></select><button class="go" data-a="ok">${t('create')}</button><button data-a="close">${t('cancel')}</button>`;$('d').showModal()}
+else if(d.a=='ok'){insts.push({id:Date.now().toString(36),name:$('nm').value||t('new'),version:$('ver').value,loader:$('ld').value});$('d').close();render();preparar(insts.at(-1))}
+else if(d.a=='bgr'){bg=null;put('bg',bg);mcBg()}
+else if(d.filt!==undefined){filt=d.filt;render();enter('.inst .grid>*',0,18)}
+else if(d.tab){if(d.tab==tab)return;tab=d.tab;infoKey=null;fx=null;render();enter('.stack>*',28,0)}
+else if(d.cor){prefs.accent=d.cor;render()}
+else if(d.ram){prefs.ram=+d.ram;render()}
+else if(d.res){prefs.res=d.res;render()}
+else if(d.prof){prefs.video={...PROF[d.prof]};render();say(t('done'))}
+else if(d.a=='reset'){prefs.ram=4;prefs.res='1280x720';prefs.video={};render()}
+else if(d.a=='folder')ponte.call('folder',cur()).catch(err);
+else if(d.a=='boost')boost();
+else if(d.a=='close')$('d').close();
+else if(d.a=='add'){if($('sn').value&&$('si').value){const v=[$('sn').value,$('si').value],file=$('sb').files[0],done=b=>{if(b)v[2]=b;servers.push(v);render();banner(v)};file?pickImg(file,700,done):done()}}
+else if(d.run){pick(d.run);render();run()}
+else if(d.pick){pick(d.pick);render()}
+else if(d.del){insts.splice(+d.del,1);render()}
+else if(d.rm){servers.splice(+d.rm,1);render()}
+else if(d.copy){navigator.clipboard.writeText(d.copy);say(t('done'))}
+else if(d.dl){say(t('wait'));try{await ponte.call('install',d.dl,type,cur());say(t('done'))}catch(x){err(x)}}};
+document.oninput=e=>{if(e.target.id=='iq'){iq=e.target.value.toLowerCase();document.querySelectorAll('.tile').forEach(x=>x.hidden=!x.dataset.name.includes(iq))}};
+document.onchange=e=>{const x=e.target;if(x.dataset.sb!==undefined){if(x.files[0])pickImg(x.files[0],900,u=>{servers[x.dataset.sb][2]=u;render()});return}if(x.id=='ifoto'){if(x.files[0])pickImg(x.files[0],500,u=>{cur().img=u;render()});return}if(x.id=='iv'){cur().version=x.value;infoKey=null;render();preparar(cur());return}if(x.id.startsWith('v_')){prefs.video[x.id.slice(2)]=x.type=='checkbox'?x.checked:x.value;render();return}if(x.id=='bgf'){if(x.files[0])pickImg(x.files[0],1600,u=>{bg=u;put('bg',u);setBg(u)});return}if(x.id=='q'){q=x.value;load()}else if(x.id in prefs){prefs[x.id]=x.type=='checkbox'?x.checked:x.value;render();ponte.call('prefs',prefs).catch(()=>{})}};
+document.onkeydown=e=>{if($('intro')){$('intro').click();return}if(e.key=='Enter'&&e.target.matches('.tile'))return e.target.click();if(e.key=='Enter'&&page=='play'&&e.target==document.body&&cur())run()};
+const gate=()=>$('gate');
+function travar(v){$('n').inert=$('m').inert=v}
+function pedir(msg){$('gp').textContent=msg;$('gc').innerHTML='';$('gb').textContent=t('login');$('gb').hidden=false}
+function liberar(n){user=n;render();if(!gate())return;travar(true);
+ gate().classList.add('ok');carregarSkin().then(()=>{if(head&&$('gimg')){$('gimg').src=head;$('gimg').style.imageRendering='pixelated'}});
+ $('gt').textContent=n;$('gp').textContent=['Welcome!','Bem-vindo!','¡Bienvenido!'][L()];$('gc').innerHTML='';$('gb').hidden=true;
+ setTimeout(()=>{gate().classList.add('sai');travar(false);enter('.logo,nav button,'+BLOCOS,0,40,150);setTimeout(()=>gate()?.remove(),1000)},prefs.anim?1300:0)}
+let entrando=false;
+async function entrarMS(){if(entrando)return;entrando=true;if(gate()){$('gb').hidden=true;$('gp').textContent=t('wait')}
+ try{const n=await ponte.call('login');$('d').close();liberar(n)}catch(e){gate()?pedir(tr(e.message.replace(/^.*?Error: /,''))):err(e)}entrando=false}
+ponte.on('code',c=>{if(gate()){$('gp').textContent=t('code');$('gc').innerHTML=`<div class="code">${esc(c)}</div>`}else{$('d').innerHTML=`<p>${t('code')}</p><h1>${esc(c)}</h1><button data-a="close">${t('cancel')}</button>`;$('d').showModal()}});
+ponte.on('status',s=>say(tr(s)));
+ponte.on('crash',c=>{erro=c.texto;$('d').innerHTML=`<h2>O jogo fechou (código ${esc(c.code)})</h2><pre class="erro">${esc(erro.slice(-5000))}</pre><button class="go" data-a="copiaerro">Copiar erro</button>${c.podeSemGui?'<button data-a="semgui">Abrir sem o ClickGUI</button>':''}<button data-a="close">Fechar</button>`;$('d').showModal()});
+render();mcBg();abrir();ponte.call('prefs',prefs).catch(()=>{});travar(true);ponte.call('restore').then(liberar).catch(()=>pedir(['Sign in to continue','Entre para continuar','Inicia sesión para continuar'][L()]));
+</script><div id="onl" hidden></div>
+<style>#onl{position:fixed;right:16px;bottom:14px;z-index:9;padding:7px 12px 7px 30px;border-radius:99px;background:#000b;border:1px solid #fff2;font-size:13px;color:#e9edf6;backdrop-filter:blur(8px)}#onl:before{content:"";position:absolute;left:10px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#35d07f;box-shadow:0 0 8px #35d07f}</style>
+<script>(()=>{const p=window.api;if(!p)return;const el=document.getElementById('onl'),n=v=>{if(v>=0){el.hidden=false;el.textContent=v+' online'}};
+p.on('online',n);setTimeout(()=>p.call('online').then(n).catch(()=>{}),4000)})()</script>
+<script src="extra.js"></script><script src="update.js"></script></body></html>

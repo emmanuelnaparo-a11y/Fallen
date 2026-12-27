@@ -1,0 +1,45 @@
+{
+ "name": "fallen-client",
+ "productName": "Fallen Client",
+ "version": "1.0.0",
+ "main": "main.js",
+ "dependencies": {
+  "@xhayper/discord-rpc": "1.5.1",
+  "minecraft-launcher-core": "3.18.2",
+  "electron-updater": "^6.3.9"
+ },
+ "author": "Fallen",
+ "description": "Fallen Client",
+ "devDependencies": {
+  "electron": "45.8.2",
+  "electron-builder": "25.1.8"
+ },
+ "build": {
+  "appId": "gg.fallen.client",
+  "files": [
+   "main.js",
+   "preload.js",
+   "config.json",
+   "src/**"
+  ],
+  "extraResources": [
+   {
+    "from": "mods-fallen",
+    "to": "mods-fallen"
+   }
+  ],
+  "win": {
+   "target": "nsis",
+   "icon": "build/icon.ico"
+  },
+  "nsis": {
+   "artifactName": "Fallen-Client-Setup.exe",
+   "oneClick": true,
+   "runAfterFinish": true
+  },
+  "publish": {
+   "provider": "github",
+   "releaseType": "release"
+  }
+ }
+}

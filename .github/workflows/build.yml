@@ -1,0 +1,47 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  mod:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.19.2','1.19.3','1.19.4','1.20','1.20.1','1.20.2','1.20.3','1.20.4','1.20.5','1.20.6','1.21','1.21.1','1.21.2','1.21.3','1.21.4','1.21.5','1.21.6','1.21.7','1.21.8','1.21.9','1.21.10','1.21.11',]
+    defaults: { run: { working-directory: mod } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.2.1' }
+      - run: |
+          M=https://meta.fabricmc.net/v2/versions
+          Y=$(curl -sf $M/yarn/${{ matrix.mc }} | jq -r '.[0].version')
+          L=$(curl -sf $M/loader | jq -r '[.[]|select(.stable)][0].version')
+          A=$(curl -sfG https://api.modrinth.com/v2/project/fabric-api/version --data-urlencode 'game_versions=["${{ matrix.mc }}"]' | jq -r '.[0].version_number')
+          build() { gradle build -Pmc=${{ matrix.mc }} -Pyarn=$Y -Ploader=$L -Papi=$A "$@"; }
+          # o servidor de bibliotecas falha de vez em quando: tenta de novo antes de desistir
+          build || { sleep 30; build --refresh-dependencies; } || { sleep 90; build --refresh-dependencies; }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'jar-${{ matrix.mc }}', path: 'mod/build/libs/fallen-${{ matrix.mc }}.jar' }
+  exe:
+    needs: mod
+    if: ${{ !cancelled() }}
+    runs-on: windows-latest
+    permissions: { contents: write }
+    defaults: { run: { working-directory: launcher, shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'jar-*', merge-multiple: true, path: launcher/mods-fallen }
+      - run: |
+          for v in 1.19.2 1.19.3 1.19.4 1.20 1.20.1 1.20.2 1.20.3 1.20.4 1.20.5 1.20.6 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.7 1.21.8 1.21.9 1.21.10 1.21.11; do [ -f mods-fallen/fallen-$v.jar ] || echo "::warning::Falta o mod da versao $v"; done
+          npm install
+          npm version 1.0.${{ github.run_number }} --no-git-tag-version
+          npx electron-builder --win --x64 --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with: { name: Fallen-Client, path: launcher/dist/Fallen-Client-Setup.exe }

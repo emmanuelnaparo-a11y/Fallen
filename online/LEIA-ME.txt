@@ -1,0 +1,9 @@
+Servidor online do Fallen
+1) Instale o Node.js LTS (nodejs.org) e crie uma conta gratis na Cloudflare
+2) Extraia o zip e de dois cliques em online/CRIAR-SERVIDOR.bat
+3) Faca o login no navegador que abrir
+4) Suba o projeto no GitHub para gerar o launcher com o endereco
+
+Bloquear foto (UUID sem tracos): npx wrangler d1 execute fallen --remote --command "INSERT INTO ban VALUES('UUID')"
+
+Publicar atualizacao: instale o Git (git-scm.com), crie um repositorio PUBLICO e vazio no GitHub e de dois cliques em PUBLICAR-ATUALIZACAO.bat

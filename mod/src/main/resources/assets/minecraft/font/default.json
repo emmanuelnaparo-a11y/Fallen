@@ -1,0 +1,1 @@
+{"providers": [{"type": "ttf", "file": "fallen:ui.ttf", "size": 10, "oversample": 6, "shift": [0, 0.5]}, {"type": "bitmap", "file": "fallen:ui/tag.png", "ascent": 7, "height": 8, "chars": ["\ue000"]}]}

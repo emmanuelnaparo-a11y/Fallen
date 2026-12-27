@@ -1,0 +1,48 @@
+s;archangel_sword;Archangel Sword
+a;axe;Axe
+a;azgad_weapon_axe;Azgad Weapon Axe
+p;azgad_weapon_hammer;Azgad Weapon Hammer
+p;azgad_weapon_pickaxe;Azgad Weapon Pickaxe
+a;azgad_weapon_sickle;Azgad Weapon Sickle
+s;azgad_weapon_sword;Azgad Weapon Sword
+a;berserker_double_axe;Berserker Double Axe
+s;chaos_blade;Chaos Blade
+s;chaos_blade_single;Chaos Blade Single
+s;cold_soul;Cold Soul
+s;crimson_katana;Crimson Katana
+s;dagger;Dagger
+s;dark_of_vanish;Dark Of Vanish
+s;demon_sword;Demon Sword
+s;demon_sword_desperta;Demon Sword Desperta
+s;dragger;Dragger
+s;enuma_elish;Enuma Elish
+s;espada_rei_destruido;Espada Rei Destruido
+s;fallen_king_flamberge;Fallen King Flamberge
+a;forest_axe;Forest Axe
+p;forest_pickaxe;Forest Pickaxe
+s;forest_sword;Forest Sword
+a;glacial_cleaver;Glacial Cleaver
+p;hammer;Hammer
+s;katana_rengoku;Katana Rengoku
+s;kyokokukamusari;Kyokokukamusari
+s;kyokokukamusari_desperta;Kyokokukamusari Desperta
+p;living_ice_hammer;Living Ice Hammer
+s;lostvayne;Lostvayne
+a;machado_rhitta;Machado Rhitta
+p;pickaxe;Pickaxe
+s;sakura_katana;Sakura Katana
+s;sede_de_sangue;Sede De Sangue
+s;sede_de_sangue_adormecida;Sede De Sangue Adormecida
+a;sickle;Sickle
+a;skull_scythe;Skull Scythe
+s;sword;Sword
+s;tensa_zangetsu;Tensa Zangetsu
+s;thunder_sword;Thunder Sword
+s;void_blade;Void Blade
+s;void_fragment_sword;Void Fragment Sword
+s;vortice_de_destruicao;Vortice De Destruicao
+s;wither_sword;Wither Sword
+a;wolf_bearded_axe;Wolf Bearded Axe
+s;zangetsu_shikai;Zangetsu Shikai
+p;zenith_hammer;Zenith Hammer
+a;zenith_scythe;Zenith Scythe

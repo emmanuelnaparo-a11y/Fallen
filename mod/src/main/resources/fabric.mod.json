@@ -1,0 +1,1 @@
+{"schemaVersion":1,"id":"fallen","version":"1.0.0","name":"Fallen","icon":"assets/fallen/icon.png","environment":"client","mixins":["fallen.mixins.json"],"entrypoints":{"client":["gg.fallen.Fallen"]}}

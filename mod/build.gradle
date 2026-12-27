@@ -1,0 +1,43 @@
+plugins { id 'fabric-loom' version '1.14-SNAPSHOT' }
+def mc = property('mc')
+version = mc
+base { archivesName = 'fallen' }
+dependencies {
+  minecraft "com.mojang:minecraft:$mc"
+  mappings "net.fabricmc:yarn:${property('yarn')}:v2"
+  modImplementation "net.fabricmc:fabric-loader:${property('loader')}"
+  modImplementation "net.fabricmc.fabric-api:fabric-api:${property('api')}"
+}
+def img = mc ==~ /1\.20(\.\d)?|1\.21(\.1)?/ ? 'mid' : mc ==~ /1\.21\.[2-5]/ ? 'layer' : 'pipe'
+def bg = mc.startsWith('1.19') ? 'old' : mc ==~ /1\.20(\.1)?/ ? 'mid' : 'new'
+sourceSets.main.java.srcDirs("versions/bg-$bg")
+// ícones de item no HUD e cor de dano
+sourceSets.main.java.srcDirs("versions/item-${mc ==~ /1\.19\.[23]/ ? 'a' : mc == '1.19.4' ? 'b' : 'c'}")
+sourceSets.main.java.srcDirs("versions/dmg-${mc.startsWith('1.19') || mc ==~ /1\.20(\.\d)?|1\.21(\.1)?/ ? 'a' : 'b'}")
+sourceSets.main.java.srcDirs("versions/xy-${mc == '1.19.2' ? 'old' : 'new'}")
+sourceSets.main.java.srcDirs(mc.startsWith('1.19') ? ['versions/old'] : ['versions/new', "versions/img-$img"])
+sourceSets.main.java.srcDirs("versions/stretch-${mc == '1.19.2' ? 'old' : 'joml'}")
+sourceSets.main.java.srcDirs("versions/lang-${mc ==~ /1\.19\.[23]/ ? 'old' : 'new'}")
+// totem na tela: até a 1.21.5 quem desenha é o GameRenderer
+sourceSets.main.java.srcDirs("versions/pop-${mc.startsWith('1.19') ? 'c' : mc ==~ /1\.21\.(6|7|8|9|10|11)/ ? 'b' : 'a'}")
+// mãos (Viewmodel): a 1.21.9 trocou o tipo do desenho
+sourceSets.main.java.srcDirs("versions/hand-${mc ==~ /1\.21\.(9|10|11)/ ? 'b' : 'a'}")
+// botões das telas internas: só até a 1.20.1 (depois disso são sprites)
+def btn = mc == '1.19.2' ? 'a' : mc == '1.19.3' ? 'b' : mc == '1.19.4' ? 'c' : mc ==~ /1\.20(\.1)?/ ? 'd' : null
+if (btn) sourceSets.main.java.srcDirs("versions/btn-$btn")
+def widgets = !btn ? '' : ',"WidgetMixin","WidgetAccess"' + (btn in ['c', 'd'] ? ',"TextAccess"' : '')
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = (mc.startsWith('1.19') || mc ==~ /1\.20(\.[1-4])?/) ? 17 : 21 }
+
+def javaLevel = (mc.startsWith('1.19') || mc ==~ /1\.20(\.[1-4])?/) ? 17 : 21
+processResources {
+  inputs.property 'java', javaLevel
+  inputs.property 'widgets', widgets
+  filesMatching('fallen.mixins.json') { expand(java: javaLevel, widgets: widgets) }
+}
+
+sourceSets.main.java.srcDirs("versions/emote-${mc ==~ /1\.19(\.\d)?|1\.20(\.\d)?|1\.21(\.1)?/ ? 'old' : 'new'}")
+sourceSets.main.java.srcDirs("versions/key-${mc ==~ /1\.21\.(9|10|11)/ ? 'new' : 'old'}")
+// desfoque atrás do menu (a 1.19 usa o outro Adapter, sem isso)
+if (!mc.startsWith('1.19')) sourceSets.main.java.srcDirs("versions/blur-${mc ==~ /1\.20(\.[1-4])?/ ? 'a' : mc ==~ /1\.20\.\d|1\.21(\.[1-5])?/ ? 'b' : 'c'}")
+// som de acerto: a 1.21.11 renomeou o método
+sourceSets.main.java.srcDirs("versions/snd-${mc == '1.21.11' ? 'new' : 'old'}")

@@ -1,0 +1,16 @@
+name = "fallen-online"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fallen"
+database_id = "5baeefd4-9c5b-4378-a6ea-a40525a9a506"
+
+[[durable_objects.bindings]]
+name = "SALA"
+class_name = "Sala"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sala"]
