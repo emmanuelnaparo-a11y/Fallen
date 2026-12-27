@@ -40,6 +40,7 @@ jobs:
           for v in 1.19.2 1.19.3 1.19.4 1.20 1.20.1 1.20.2 1.20.3 1.20.4 1.20.5 1.20.6 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.7 1.21.8 1.21.9 1.21.10 1.21.11; do [ -f mods-fallen/fallen-$v.jar ] || echo "::warning::Falta o mod da versao $v"; done
           npm install
           npm version 1.0.${{ github.run_number }} --no-git-tag-version
+          npm pkg set repository="https://github.com/${{ github.repository }}"
           npx electron-builder --win --x64 --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
